@@ -3,91 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Locus: The Memory War - MMO Prototype</title>
+    <title>Locus: The Memory War - 3D</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="game-container">
-        <header class="game-header">
-            <h1>Locus: The Memory War</h1>
-            <div class="player-info">
-                <span class="player-name">Memory Keeper</span>
-                <div class="memory-capacity">
-                    <div class="memory-bar">
-                        <div class="memory-fill" style="width: 75%"></div>
-                    </div>
-                    <span>Memory: 75/100</span>
-                </div>
-            </div>
-        </header>
-
-        <main class="game-main">
-            <div class="left-panel">
-                <div class="memory-bank">
-                    <h2>Memory Bank</h2>
-                    <div class="memory-categories">
-                        <div class="category active" data-category="locations">Locations</div>
-                        <div class="category" data-category="people">People</div>
-                        <div class="category" data-category="events">Events</div>
-                        <div class="category" data-category="lore">Lore</div>
-                    </div>
-                    <div class="memory-list" id="memory-list">
-                        <!-- Populated by JavaScript -->
-                    </div>
-                </div>
-
-                <div class="memory-actions">
-                    <button class="action-btn" id="forge-memory">Forge Memory</button>
-                    <button class="action-btn" id="trade-memory">Trade Memory</button>
-                    <button class="action-btn" id="memory-duel">Memory Duel</button>
-                </div>
-            </div>
-
-            <div class="center-panel">
-                <div class="world-view">
-                    <h2>World State</h2>
-                    <div class="world-map" id="world-map">
-                        <!-- Populated by JavaScript -->
-                    </div>
-                    <div class="world-info">
-                        <p class="reality-notice">Your perception of reality shapes this world</p>
-                        <div class="reality-meter">
-                            <span>Consensus Reality</span>
-                            <div class="consensus-bar">
-                                <div class="consensus-fill" style="width: 60%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="right-panel">
-                <div class="other-players">
-                    <h2>Other Memory Keepers</h2>
-                    <div class="player-list" id="player-list">
-                        <!-- Populated by JavaScript -->
-                    </div>
-                </div>
-
-                <div class="memory-conflicts">
-                    <h2>Memory Conflicts</h2>
-                    <div class="conflict-list" id="conflict-list">
-                        <!-- Populated by JavaScript -->
-                    </div>
-                </div>
-            </div>
-        </main>
-
-        <div class="modal" id="memory-modal">
-            <div class="modal-content">
-                <span class="close">&times;</span>
-                <h2 id="modal-title">Memory Details</h2>
-                <div id="modal-body"></div>
-            </div>
-        </div>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="crosshair"></div>
+        <div id="interaction-prompt"></div>
+        <div id="memory-tooltip"></div>
     </div>
-
-    <script src="script.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://esm.sh/three@0.158.0",
+            "three/addons/": "https://esm.sh/three@0.158.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script src="script.js" type="module"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
