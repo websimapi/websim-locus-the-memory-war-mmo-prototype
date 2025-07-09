@@ -288,7 +288,8 @@ class MemoryWorld3D {
         
         if (intersects.length > 0) {
             const object = intersects[0].object;
-            if (object !== this.currentInteractable) {
+            // Check if object has userData and memory property
+            if (object.userData && object.userData.memory && object !== this.currentInteractable) {
                 this.currentInteractable = object;
                 this.showInteractionPrompt('Press E to interact');
                 this.showMemoryTooltip(object.userData.memory);
